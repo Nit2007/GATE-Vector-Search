@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Node / Web
+node_modules/
+dist/
+.vite/
+
+# Project caches & heavy raw PDFs
+raw/
+.ocr_cache/
+*.cache.json
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
