@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Parse official GATE CS answer key PDFs (2021-2026) and merge 'answer' into gate_cse.json."""
+"""Parse official GATE CS answer key PDFs (2021-2026), normalize formats & answer_norm, and merge into gate_cse.json."""
 from __future__ import annotations
 
+import base64
 import json
 import re
 from pathlib import Path
 
 import pymupdf
+import requests
 
 KEY_FILES = [
     (2026, 1, "Keys_CS1_Keys.pdf"),
@@ -20,50 +22,164 @@ KEY_FILES = [
 ]
 
 ROW_RE = re.compile(
-    r"(?:^|\n)\s*(\d{1,2})\s+\d+\s+(MCQ|MSQ|NAT)\s+(?:GA|CS(?:-[12])?)\s+([^\n]+?)\s+(1|2)\s*(?=\n|$)"
+    r"(?:^|\s)(\d{1,2})\s+\d+\s+(MCQ|MSQ|NAT)\s+(?:GA|CS(?:-[12])?)\s+(.+?)\s+(1|2)(?=\s+\d{1,2}\s+\d+\s+(?:MCQ|MSQ|NAT)|\s*$)",
+    re.S,
 )
+
+
+def normalize_answer(qtype: str, raw: str) -> str:
+    ans = " ".join(raw.split())
+    if ans.upper() == "MTA":
+        return "MTA"
+    if qtype == "MCQ":
+        return ans.upper()
+    if qtype == "MSQ":
+        alts = re.split(r"\s+\bor\b\s+", ans, flags=re.I)
+        norm_alts = []
+        for alt in alts:
+            letters = sorted({c for c in re.findall(r"[A-D]", alt.upper())})
+            if letters:
+                norm_alts.append(";".join(letters))
+        return " OR ".join(norm_alts) if norm_alts else ans.upper()
+    ans = re.sub(r"\s+\bor\b\s+", " OR ", ans, flags=re.I)
+    ans = re.sub(r"\s+to\s+", " to ", ans, flags=re.I)
+    return ans
+
+
+def to_answer_norm(qtype: str, ans: str | None) -> dict | None:
+    if not ans:
+        return None
+    if ans.upper() == "MTA":
+        return {"type": qtype, "answer": "MTA"}
+    if qtype == "MCQ":
+        return {"type": "MCQ", "answer": ans.strip().upper()}
+    if qtype == "MSQ":
+        alts = [sorted(re.findall(r"[A-D]", p.upper())) for p in re.split(r"\s+OR\s+", ans)]
+        if len(alts) == 1:
+            return {"type": "MSQ", "answer": alts[0]}
+        return {"type": "MSQ", "answer": alts[0], "alternatives": alts}
+    # NAT
+    ranges = []
+    for part in re.split(r"\s+OR\s+", ans):
+        m = re.match(r"^(-?\d+(?:\.\d+)?)\s*to\s*(-?\d+(?:\.\d+)?)$", part.strip(), re.I)
+        if m:
+            ranges.append({"min": float(m.group(1)), "max": float(m.group(2))})
+        else:
+            try:
+                v = float(part.strip())
+                ranges.append({"min": v, "max": v})
+            except ValueError:
+                pass
+    if len(ranges) == 1:
+        return {"type": "NAT", **ranges[0]}
+    return {"type": "NAT", "ranges": ranges} if ranges else None
+
+
+def split_answer_fields(qtype: str, ans: str | None) -> dict:
+    if not ans:
+        return {"answer_type": None, "answer_options": None, "answer_range": None, "answer_notes": ""}
+    if ans.upper() == "MTA":
+        return {"answer_type": "MTA", "answer_options": None, "answer_range": None, "answer_notes": "MTA (Marks to All)"}
+    if qtype == "MCQ":
+        return {"answer_type": "MCQ", "answer_options": [ans.strip().upper()], "answer_range": None, "answer_notes": ""}
+    if qtype == "MSQ":
+        parts = [p.strip() for p in re.split(r"\s+OR\s+", ans)]
+        first = sorted(re.findall(r"[A-D]", parts[0].upper()))
+        notes = f"OR: {' OR '.join(parts[1:])}" if len(parts) > 1 else ""
+        return {"answer_type": "MSQ", "answer_options": first, "answer_range": None, "answer_notes": notes}
+    parts = [p.strip() for p in re.split(r"\s+OR\s+", ans)]
+    m = re.match(r"^(-?\d+(?:\.\d+)?)\s*to\s*(-?\d+(?:\.\d+)?)$", parts[0], re.I)
+    if m:
+        rng = [float(m.group(1)), float(m.group(2))]
+    else:
+        try:
+            v = float(parts[0])
+            rng = [v, v]
+        except ValueError:
+            rng = None
+    notes = f"OR: {' OR '.join(parts[1:])}" if len(parts) > 1 else ""
+    return {"answer_type": "NAT", "answer_options": None, "answer_range": rng, "answer_notes": notes}
 
 
 def parse_text_key(pdf_path: Path) -> dict[int, tuple[str, str]]:
     with pymupdf.open(pdf_path) as doc:
         text = "\n".join(p.get_text() for p in doc)
-    # Normalize multi-line table cells into single lines where needed
+    text = re.sub(
+        r"(?im)^.*(?:GATE\s*20\d{2}|Page\s+\d+\s+of\s+\d+|Q\.\s*No\.|Question\s*Type|Q\.\s*Type|Key/Range|Subject\s*Name|Answer Key|Computer Science\s*(?:&|and)\s*Information Technology).*$",
+        "",
+        text,
+    )
+    text = re.sub(
+        r"(?im)^\s*(?:Q\.?\s*No\.?|Session|Question|Type|Section|Key/Range|Marks?|Subject|Name)\s*$",
+        "",
+        text,
+    )
     out: dict[int, tuple[str, str]] = {}
     for m in ROW_RE.finditer(text):
         num = int(m.group(1))
         qtype = m.group(2).upper()
-        ans = " ".join(m.group(3).split())
+        ans = normalize_answer(qtype, m.group(3))
         out[num] = (qtype, ans)
     return out
 
 
-def parse_2021_ocr(pdf_path: Path) -> dict[tuple[int, str, int], tuple[str, str]]:
-    from rapidocr_onnxruntime import RapidOCR
-
-    cache = pdf_path.parent / "cs_2021_keys.ocr.txt"
+def parse_2021_vision(pdf_path: Path) -> dict[tuple[int, str, int], tuple[str, str]]:
+    cache = pdf_path.parent / "cs_2021_keys.json"
     if cache.exists():
-        pages = cache.read_text(encoding="utf-8").split("\n===PAGE===\n")
+        raw_list = json.loads(cache.read_text(encoding="utf-8"))
     else:
-        ocr = RapidOCR()
-        pages = []
+        keys_file = Path(".gemini_keys")
+        if not keys_file.exists():
+            return {}
+        keys = [k.strip() for k in keys_file.read_text(encoding="utf-8").splitlines() if k.strip()]
+        schema = {
+            "type": "OBJECT",
+            "properties": {
+                "rows": {
+                    "type": "ARRAY",
+                    "items": {
+                        "type": "OBJECT",
+                        "properties": {
+                            "number": {"type": "INTEGER"},
+                            "type": {"type": "STRING", "enum": ["MCQ", "MSQ", "NAT"]},
+                            "section": {"type": "STRING", "enum": ["GA", "CS"]},
+                            "answer": {"type": "STRING"},
+                        },
+                        "required": ["number", "type", "section", "answer"],
+                    },
+                }
+            },
+            "required": ["rows"],
+        }
+        raw_list = []
         with pymupdf.open(pdf_path) as doc:
-            for p in doc:
-                res, _ = ocr(p.get_pixmap(dpi=160).tobytes("png"))
-                pages.append("\n".join(r[1] for r in (res or [])))
-        cache.write_text("\n===PAGE===\n".join(pages), encoding="utf-8")
+            for pi, page in enumerate(doc):
+                pset = 1 if pi < 3 else 2
+                b64 = base64.b64encode(page.get_pixmap(dpi=160).tobytes("jpeg", jpg_quality=88)).decode("ascii")
+                payload = {
+                    "contents": [{
+                        "parts": [
+                            {"inlineData": {"mimeType": "image/jpeg", "data": b64}},
+                            {"text": "Extract every row from this GATE 2021 CS Answer Key table (number, type MCQ/MSQ/NAT, section GA/CS, answer Key/Range)."},
+                        ]
+                    }],
+                    "generationConfig": {"temperature": 0.0, "responseMimeType": "application/json", "responseSchema": schema},
+                }
+                r = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={keys[pi % len(keys)]}",
+                    json=payload,
+                    timeout=45,
+                )
+                if r.status_code == 200:
+                    rows = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])["rows"]
+                    for row in rows:
+                        raw_list.append({"set": pset, **row})
+        cache.write_text(json.dumps(raw_list, indent=2), encoding="utf-8")
 
-    # Pages 0-2 are Set 1 (65 Qs), pages 3-5 are Set 2 (65 Qs)
     out: dict[tuple[int, str, int], tuple[str, str]] = {}
-    row_21 = re.compile(r"\b(\d{1,2})\s+(MCQ|MSQ|NAT)\s+(GA|CS)\s+([A-Za-z0-9.;\-\s]+?)\s+(1|2)\b")
-    for p_idx, page_txt in enumerate(pages):
-        paper_set = 1 if p_idx < 3 else 2
-        flat = " ".join(page_txt.split())
-        for m in row_21.finditer(flat):
-            num = int(m.group(1))
-            qtype = m.group(2).upper()
-            sec = m.group(3).upper()
-            ans = m.group(4).strip()
-            out[(paper_set, sec, num)] = (qtype, ans)
+    for row in raw_list:
+        ans = normalize_answer(row["type"], row["answer"])
+        out[(row["set"], row["section"], row["number"])] = (row["type"], ans)
     return out
 
 
@@ -80,8 +196,8 @@ def main() -> None:
 
     p21 = keys_dir / "Answer_keys2021_cs_merged_2021.pdf"
     if p21.exists():
-        k21 = parse_2021_ocr(p21)
-        print(f"2021 OCR keys: {len(k21)}")
+        k21 = parse_2021_vision(p21)
+        print(f"2021 Vision keys: {len(k21)} (s1={sum(1 for k in k21 if k[0]==1)}, s2={sum(1 for k in k21 if k[0]==2)})")
         for (pset, sec, num), val in k21.items():
             lookup[(2021, pset, sec, num)] = val
 
@@ -93,26 +209,29 @@ def main() -> None:
             qtype, ans = lookup[k]
             q["type"] = qtype
             q["answer"] = ans
+            q["answer_norm"] = to_answer_norm(qtype, ans)
+            q.update(split_answer_fields(qtype, ans))
             matched += 1
         else:
             q["answer"] = None
+            q["answer_norm"] = None
+            q.update(split_answer_fields("", None))
 
-    print(f"Matched official answers: {matched}/{len(rows)}")
+    bad = [
+        (q["id"], q["answer"])
+        for q in rows
+        if q["answer"] and (re.search(r"\bto\s*$", q["answer"], re.I) or len(q["answer"]) > 30)
+    ]
+    print(f"Matched official answers: {matched}/{len(rows)} | Malformed: {len(bad)} {bad}")
+
     Path("gate_cse.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf-8")
     with open("gate_cse.jsonl", "w", encoding="utf-8") as f:
         for q in rows:
             f.write(json.dumps(q, ensure_ascii=False) + "\n")
 
-    out_dir = Path("json")
-    if out_dir.exists():
-        by_id = {q["id"]: q for q in rows}
-        for p in sorted(out_dir.glob("*.json")):
-            pq = json.loads(p.read_text(encoding="utf-8"))
-            for q in pq:
-                if q["id"] in by_id:
-                    q["type"] = by_id[q["id"]]["type"]
-                    q["answer"] = by_id[q["id"]]["answer"]
-            p.write_text(json.dumps(pq, indent=2, ensure_ascii=False), encoding="utf-8")
+    import shutil
+    if Path("web/public").exists():
+        shutil.copy2("gate_cse.json", "web/public/gate_cse.json")
 
 
 if __name__ == "__main__":

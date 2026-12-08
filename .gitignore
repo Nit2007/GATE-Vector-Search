@@ -1,23 +1,9 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-env/
-
-# Node / Web
+.gemini_keys
+raw/.ocr_cache/
+raw/.subject_cache.json
+raw/.check_cache.json
+raw/.reverify_cache.json
+raw/.topic_cache.json
 node_modules/
-dist/
-.vite/
-
-# Project caches & heavy raw PDFs
-raw/
-.ocr_cache/
-*.cache.json
-
-# OS & Editors
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+web/node_modules/
+web/dist/

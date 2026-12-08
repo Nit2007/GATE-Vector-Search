@@ -85,6 +85,9 @@ export default function QuestionCard({
             GATE {question.year} · {setLabel}
           </span>
           <span className="pill subject-pill">{question.subject}</span>
+          {question.topic && question.topic !== question.subject && (
+            <span className="pill">{question.topic}</span>
+          )}
           <span className="pill type-pill">{question.type}</span>
           <span className="pill marks-pill">
             +{question.marks} / {question.negative_marks}

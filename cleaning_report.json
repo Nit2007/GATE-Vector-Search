@@ -1,0 +1,176 @@
+{
+  "input_count": 781,
+  "dropped": [
+    {
+      "id": "2021-s2-ga-q3",
+      "reason": "ocr_or_document_meta_refusal"
+    },
+    {
+      "id": "2023-s0-q0",
+      "reason": "short_fragment_no_question"
+    }
+  ],
+  "merged_groups": [
+    {
+      "kept_id": "2026-s1-q1",
+      "dropped_ids": [
+        "2026-s1-q5"
+      ],
+      "key": "2026-s1"
+    },
+    {
+      "kept_id": "2025-s2-q36",
+      "dropped_ids": [
+        "2025-s2-q65"
+      ],
+      "key": "2025-s2"
+    },
+    {
+      "kept_id": "2019-s0-ga-q9",
+      "dropped_ids": [
+        "2019-s0-ga-q10"
+      ],
+      "key": "2019-s0"
+    },
+    {
+      "kept_id": "2019-s0-cs-q43",
+      "dropped_ids": [
+        "2019-s0-cs-q49"
+      ],
+      "key": "2019-s0"
+    },
+    {
+      "kept_id": "2020-s0-cs-q1",
+      "dropped_ids": [
+        "2020-s0-cs-q2"
+      ],
+      "key": "2020-s0"
+    },
+    {
+      "kept_id": "2021-s1-ga-q2",
+      "dropped_ids": [
+        "2021-s1-ga-q10"
+      ],
+      "key": "2021-s1"
+    },
+    {
+      "kept_id": "2021-s1-cs-q4",
+      "dropped_ids": [
+        "2021-s1-ga-q4"
+      ],
+      "key": "2021-s1"
+    },
+    {
+      "kept_id": "2021-s1-ga-q5",
+      "dropped_ids": [
+        "2021-s1-cs-q5"
+      ],
+      "key": "2021-s1"
+    },
+    {
+      "kept_id": "2021-s1-cs-q8",
+      "dropped_ids": [
+        "2021-s1-ga-q8"
+      ],
+      "key": "2021-s1"
+    },
+    {
+      "kept_id": "2021-s1-cs-q2",
+      "dropped_ids": [
+        "2021-s1-cs-q3"
+      ],
+      "key": "2021-s1"
+    },
+    {
+      "kept_id": "2021-s2-cs-q8",
+      "dropped_ids": [
+        "2021-s2-ga-q8"
+      ],
+      "key": "2021-s2"
+    },
+    {
+      "kept_id": "2021-s2-cs-q3",
+      "dropped_ids": [
+        "2021-s2-ga-q9",
+        "2021-s2-ga-q10"
+      ],
+      "key": "2021-s2"
+    },
+    {
+      "kept_id": "2021-s1-ga-q6",
+      "dropped_ids": [
+        "2021-s1-cs-q6"
+      ],
+      "key": "near_dup_ga"
+    },
+    {
+      "kept_id": "2021-s1-ga-q9",
+      "dropped_ids": [
+        "2021-s1-cs-q9"
+      ],
+      "key": "near_dup_ga"
+    },
+    {
+      "kept_id": "2021-s2-ga-q7",
+      "dropped_ids": [
+        "2021-s2-cs-q7"
+      ],
+      "key": "near_dup_ga"
+    }
+  ],
+  "section_corrections": [
+    "2021-s1-cs-q10",
+    "2021-s1-cs-q4",
+    "2021-s1-cs-q8",
+    "2021-s1-cs-q2",
+    "2021-s1-cs-q6",
+    "2021-s1-cs-q7",
+    "2021-s1-cs-q9",
+    "2021-s2-cs-q8",
+    "2021-s2-cs-q3",
+    "2021-s2-cs-q7",
+    "2021-s2-cs-q9",
+    "2021-s2-cs-q10"
+  ],
+  "diagram_mismatches": [
+    "2019-s0-cs-q30"
+  ],
+  "counts": {
+    "input": 781,
+    "kept": 763,
+    "rejected": 2,
+    "merged_away": 16,
+    "review_queue": 57,
+    "by_year": {
+      "2019": 63,
+      "2020": 64,
+      "2021": 118,
+      "2022": 65,
+      "2023": 65,
+      "2024": 130,
+      "2025": 129,
+      "2026": 129
+    },
+    "by_type": {
+      "MCQ": 395,
+      "MSQ": 153,
+      "NAT": 215
+    },
+    "by_answer_status": {
+      "conflict": 9,
+      "official": 604,
+      "missing": 149,
+      "mta": 1
+    },
+    "by_flag": {
+      "answer_conflict": 9,
+      "options_in_image": 29,
+      "needs_image": 35,
+      "ocr_used": 245,
+      "diagram_mismatch": 1,
+      "truncated_text": 2,
+      "near_duplicate": 4,
+      "section_corrected": 9
+    }
+  }
+}

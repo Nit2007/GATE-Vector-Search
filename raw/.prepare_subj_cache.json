@@ -1,0 +1,862 @@
+{
+  "2019-s0-cs-q1": [
+    "Computer Organization and Architecture",
+    "Cache Organization"
+  ],
+  "2019-s0-cs-q3": [
+    "Compiler Design",
+    "LR Parsers"
+  ],
+  "2019-s0-cs-q4": [
+    "Computer Organization and Architecture",
+    "Number Representation"
+  ],
+  "2019-s0-cs-q6": [
+    "Digital Logic",
+    "Boolean Algebra"
+  ],
+  "2019-s0-cs-q5": [
+    "Engineering Mathematics",
+    "Combinatorics"
+  ],
+  "2019-s0-cs-q7": [
+    "Theory of Computation",
+    "Regular Languages"
+  ],
+  "2019-s0-cs-q8": [
+    "Computer Organization and Architecture",
+    "Number Representation"
+  ],
+  "2019-s0-cs-q9": [
+    "Engineering Mathematics",
+    "Determinants and Invertibility"
+  ],
+  "2019-s0-cs-q10": [
+    "Engineering Mathematics",
+    "Group Theory"
+  ],
+  "2019-s0-cs-q12": [
+    "Algorithms",
+    "Graph Theory"
+  ],
+  "2019-s0-cs-q13": [
+    "Engineering Mathematics",
+    "Limits"
+  ],
+  "2019-s0-cs-q11": [
+    "Databases",
+    "Concurrency Control"
+  ],
+  "2019-s0-cs-q2": [
+    "Computer Organization and Architecture",
+    "Memory Interfacing"
+  ],
+  "2019-s0-cs-q14": [
+    "Databases",
+    "B+ Trees"
+  ],
+  "2019-s0-cs-q18": [
+    "Programming and Data Structures",
+    "Parameter Passing"
+  ],
+  "2019-s0-cs-q17": [
+    "Operating System",
+    "Process Creation"
+  ],
+  "2019-s0-cs-q15": [
+    "Theory of Computation",
+    "Pumping Lemma"
+  ],
+  "2019-s0-cs-q19": [
+    "Compiler Design",
+    "FOLLOW sets"
+  ],
+  "2019-s0-cs-q22": [
+    "General Aptitude",
+    "Probability"
+  ],
+  "2019-s0-cs-q23": [
+    "Operating System",
+    "Process Synchronization"
+  ],
+  "2019-s0-cs-q20": [
+    "Algorithms",
+    "Quicksort"
+  ],
+  "2019-s0-cs-q25": [
+    "Algorithms",
+    "Maximum Subarray Sum"
+  ],
+  "2019-s0-cs-q21": [
+    "Engineering Mathematics",
+    "Modular Arithmetic"
+  ],
+  "2019-s0-cs-q16": [
+    "Computer Networks",
+    "Application Layer Protocols"
+  ],
+  "2019-s0-cs-q27": [
+    "Programming and Data Structures",
+    "Functions and Storage Classes"
+  ],
+  "2019-s0-cs-q28": [
+    "Computer Networks",
+    "Subnetting"
+  ],
+  "2019-s0-cs-q29": [
+    "Computer Networks",
+    "Address Resolution Protocol"
+  ],
+  "2019-s0-cs-q31": [
+    "Theory of Computation",
+    "Context-Free Languages"
+  ],
+  "2019-s0-cs-q32": [
+    "Databases",
+    "Functional Dependencies"
+  ],
+  "2019-s0-cs-q26": [
+    "Programming and Data Structures",
+    "Recursion"
+  ],
+  "2019-s0-cs-q24": [
+    "Programming and Data Structures",
+    "Pointers and Arrays"
+  ],
+  "2019-s0-cs-q35": [
+    "Theory of Computation",
+    "First Order Logic"
+  ],
+  "2019-s0-cs-q36": [
+    "Compiler Design",
+    "Syntax Directed Translation"
+  ],
+  "2019-s0-cs-q37": [
+    "Algorithms",
+    "Median of Medians"
+  ],
+  "2019-s0-cs-q38": [
+    "Algorithms",
+    "Minimum Spanning Tree"
+  ],
+  "2019-s0-cs-q39": [
+    "Operating System",
+    "Deadlocks"
+  ],
+  "2019-s0-cs-q30": [
+    "Databases",
+    "Functional Dependencies"
+  ],
+  "2019-s0-cs-q33": [
+    "Computer Organization and Architecture",
+    "Virtual Memory and TLB"
+  ],
+  "2019-s0-cs-q34": [
+    "Theory of Computation",
+    "Countability of Languages"
+  ],
+  "2019-s0-cs-q42": [
+    "Operating System",
+    "File Systems"
+  ],
+  "2019-s0-cs-q44": [
+    "Engineering Mathematics",
+    "Eigenvalues and Eigenvectors"
+  ],
+  "2019-s0-cs-q40": [
+    "Programming and Data Structures",
+    "Heaps"
+  ],
+  "2019-s0-cs-q41": [
+    "Operating System",
+    "CPU Scheduling"
+  ],
+  "2019-s0-cs-q47": [
+    "Engineering Mathematics",
+    "Probability"
+  ],
+  "2019-s0-cs-q48": [
+    "Databases",
+    "Relational Algebra"
+  ],
+  "2019-s0-cs-q46": [
+    "Algorithms",
+    "Binary Trees"
+  ],
+  "2019-s0-cs-q45": [
+    "Computer Organization and Architecture",
+    "Cache Memory"
+  ],
+  "2019-s0-cs-q43": [
+    "Computer Networks",
+    "LAN Topologies"
+  ],
+  "2019-s0-cs-q50": [
+    "Digital Logic",
+    "Logic Gates"
+  ],
+  "2019-s0-cs-q53": [
+    "Programming and Data Structures",
+    "Pointers and Arrays"
+  ],
+  "2019-s0-cs-q51": [
+    "Databases",
+    "Relational Algebra"
+  ],
+  "2019-s0-cs-q55": [
+    "Databases",
+    "Relational Algebra"
+  ],
+  "2020-s0-cs-q1": [
+    "Algorithms",
+    "Recurrence Relations"
+  ],
+  "2020-s0-cs-q3": [
+    "Computer Organization and Architecture",
+    "Interrupts and DMA"
+  ],
+  "2020-s0-cs-q4": [
+    "Computer Organization and Architecture",
+    "Datapath Design"
+  ],
+  "2019-s0-cs-q54": [
+    "General Aptitude",
+    "Number Theory"
+  ],
+  "2020-s0-cs-q5": [
+    "Programming and Data Structures",
+    "Binary Search Tree"
+  ],
+  "2019-s0-cs-q52": [
+    "Programming and Data Structures",
+    "Loops and Control Flow"
+  ],
+  "2020-s0-cs-q8": [
+    "Theory of Computation",
+    "Regular Languages"
+  ],
+  "2020-s0-cs-q10": [
+    "Theory of Computation",
+    "Context-Free Languages"
+  ],
+  "2020-s0-cs-q11": [
+    "Operating System",
+    "Memory Management"
+  ],
+  "2020-s0-cs-q12": [
+    "Operating System",
+    "Process States"
+  ],
+  "2020-s0-cs-q6": [
+    "Programming and Data Structures",
+    "AVL Trees"
+  ],
+  "2020-s0-cs-q13": [
+    "Databases",
+    "SQL"
+  ],
+  "2020-s0-cs-q15": [
+    "Computer Networks",
+    "IP Router Operation"
+  ],
+  "2020-s0-cs-q16": [
+    "Programming and Data Structures",
+    "Linked List"
+  ],
+  "2020-s0-cs-q9": [
+    "Compiler Design",
+    "Run-time Environments"
+  ],
+  "2020-s0-cs-q17": [
+    "Engineering Mathematics",
+    "Relations"
+  ],
+  "2020-s0-cs-q7": [
+    "Theory of Computation",
+    "Regular Languages"
+  ],
+  "2020-s0-cs-q18": [
+    "Engineering Mathematics",
+    "Group Theory"
+  ],
+  "2020-s0-cs-q19": [
+    "Digital Logic",
+    "Multiplexers"
+  ],
+  "2020-s0-cs-q21": [
+    "Computer Organization and Architecture",
+    "Cache Memory"
+  ],
+  "2020-s0-cs-q22": [
+    "Programming and Data Structures",
+    "Arrays and Pointers"
+  ],
+  "2020-s0-cs-q20": [
+    "Digital Logic",
+    "Decoders"
+  ],
+  "2020-s0-cs-q24": [
+    "Compiler Design",
+    "Bottom-up Parsing"
+  ],
+  "2020-s0-cs-q26": [
+    "Theory of Computation",
+    "Undecidability"
+  ],
+  "2020-s0-cs-q14": [
+    "Databases",
+    "Weak Entity Set"
+  ],
+  "2020-s0-cs-q27": [
+    "Engineering Mathematics",
+    "Matrices and Determinants"
+  ],
+  "2020-s0-cs-q25": [
+    "Computer Networks",
+    "HTTP and TCP Connections"
+  ],
+  "2020-s0-cs-q30": [
+    "Computer Organization and Architecture",
+    "Cache Memory"
+  ],
+  "2020-s0-cs-q31": [
+    "Algorithms",
+    "Minimum Spanning Tree"
+  ],
+  "2020-s0-cs-q28": [
+    "Digital Logic",
+    "Boolean Algebra and Minterms"
+  ],
+  "2020-s0-cs-q29": [
+    "Computer Organization and Architecture",
+    "Floating Point Representation"
+  ],
+  "2020-s0-cs-q23": [
+    "Programming and Data Structures",
+    "Hash Tables"
+  ],
+  "2020-s0-cs-q33": [
+    "Compiler Design",
+    "Attribute Grammar"
+  ],
+  "2020-s0-cs-q34": [
+    "Operating System",
+    "Process Synchronization"
+  ],
+  "2020-s0-cs-q35": [
+    "Operating System",
+    "Disk Scheduling"
+  ],
+  "2020-s0-cs-q37": [
+    "Databases",
+    "Conflict Serializability"
+  ],
+  "2020-s0-cs-q38": [
+    "Computer Networks",
+    "CIDR and Subnetting"
+  ],
+  "2020-s0-cs-q40": [
+    "Algorithms",
+    "All Pairs Shortest Paths"
+  ],
+  "2020-s0-cs-q36": [
+    "Databases",
+    "Normalization"
+  ],
+  "2020-s0-cs-q32": [
+    "Theory of Computation",
+    "Regular Languages"
+  ],
+  "2020-s0-cs-q43": [
+    "Computer Organization and Architecture",
+    "Pipelining"
+  ],
+  "2020-s0-cs-q44": [
+    "Computer Organization and Architecture",
+    "Instruction Format"
+  ],
+  "2020-s0-cs-q45": [
+    "General Aptitude",
+    "Probability"
+  ],
+  "2020-s0-cs-q42": [
+    "General Aptitude",
+    "Permutations and Combinations"
+  ],
+  "2020-s0-cs-q46": [
+    "Programming and Data Structures",
+    "Recursion and Static Variables"
+  ],
+  "2020-s0-cs-q47": [
+    "Programming and Data Structures",
+    "Binary Heap"
+  ],
+  "2020-s0-cs-q48": [
+    "Programming and Data Structures",
+    "Functions and Arrays"
+  ],
+  "2020-s0-cs-q50": [
+    "Operating System",
+    "CPU Scheduling"
+  ],
+  "2020-s0-cs-q49": [
+    "Algorithms",
+    "Minimum Spanning Tree"
+  ],
+  "2020-s0-cs-q39": [
+    "General Aptitude",
+    "Predicate Logic"
+  ],
+  "2020-s0-cs-q52": [
+    "Engineering Mathematics",
+    "Graph Edge Coloring"
+  ],
+  "2020-s0-cs-q41": [
+    "Algorithms",
+    "Range Search"
+  ],
+  "2020-s0-cs-q54": [
+    "Databases",
+    "B+ Trees"
+  ],
+  "2020-s0-cs-q55": [
+    "Computer Networks",
+    "TCP Congestion Control"
+  ],
+  "2021-s1-cs-q8": [
+    "General Aptitude",
+    "Probability"
+  ],
+  "2020-s0-cs-q53": [
+    "Operating System",
+    "Virtual Memory"
+  ],
+  "2021-s1-cs-q1": [
+    "Theory of Computation",
+    "Context-Free Languages"
+  ],
+  "2021-s1-cs-q6": [
+    "General Aptitude",
+    "Mensuration"
+  ],
+  "2021-s1-cs-q2": [
+    "General Aptitude",
+    "English Grammar"
+  ],
+  "2021-s1-cs-q4": [
+    "General Aptitude",
+    "Paper Folding and Punching"
+  ],
+  "2021-s1-cs-q11": [
+    "Operating System",
+    "Paging"
+  ],
+  "2020-s0-cs-q51": [
+    "Theory of Computation",
+    "Regular Languages"
+  ],
+  "2021-s1-cs-q12": [
+    "Theory of Computation",
+    "Undecidability"
+  ],
+  "2021-s1-cs-q13": [
+    "Databases",
+    "Recovery"
+  ],
+  "2021-s1-cs-q14": [
+    "Operating System",
+    "System Calls"
+  ],
+  "2021-s1-cs-q15": [
+    "Operating System",
+    "File System"
+  ],
+  "2021-s1-cs-q16": [
+    "Algorithms",
+    "Graph Theory"
+  ],
+  "2021-s1-cs-q18": [
+    "Engineering Mathematics",
+    "Probability Distribution"
+  ],
+  "2021-s1-cs-q17": [
+    "Algorithms",
+    "Spanning Trees"
+  ],
+  "2021-s1-cs-q19": [
+    "General Aptitude",
+    "Permutations and Combinations"
+  ],
+  "2021-s1-cs-q21": [
+    "Programming and Data Structures",
+    "Stacks and Queues"
+  ],
+  "2021-s1-cs-q9": [
+    "General Aptitude",
+    "Logical Deduction"
+  ],
+  "2021-s1-cs-q23": [
+    "Databases",
+    "Relational Algebra"
+  ],
+  "2021-s1-cs-q24": [
+    "Computer Organization and Architecture",
+    "Floating Point Representation"
+  ],
+  "2021-s1-cs-q7": [
+    "General Aptitude",
+    "Profit and Loss"
+  ],
+  "2021-s1-cs-q20": [
+    "Engineering Mathematics",
+    "Limits"
+  ],
+  "2021-s1-cs-q26": [
+    "Compiler Design",
+    "Syntax Directed Translation"
+  ],
+  "2021-s1-cs-q22": [
+    "Computer Organization and Architecture",
+    "Cache Memory"
+  ],
+  "2021-s1-cs-q25": [
+    "Operating System",
+    "CPU Scheduling"
+  ],
+  "2021-s1-cs-q28": [
+    "Digital Logic",
+    "Sequential Circuits"
+  ],
+  "2021-s1-cs-q30": [
+    "Algorithms",
+    "Recurrence Relations"
+  ],
+  "2021-s1-cs-q29": [
+    "Computer Networks",
+    "Hamming Code"
+  ],
+  "2021-s1-cs-q31": [
+    "Theory of Computation",
+    "LL(1) Parsing Table"
+  ],
+  "2021-s1-cs-q27": [
+    "Databases",
+    "Relational Algebra"
+  ],
+  "2021-s1-cs-q33": [
+    "Databases",
+    "Functional Dependencies"
+  ],
+  "2021-s1-cs-q32": [
+    "Databases",
+    "Transaction Serializability"
+  ],
+  "2021-s1-cs-q35": [
+    "General Aptitude",
+    "Probability and Statistics"
+  ],
+  "2021-s1-cs-q37": [
+    "Programming and Data Structures",
+    "Control Flow and Loops"
+  ],
+  "2021-s1-cs-q38": [
+    "Theory of Computation",
+    "Regular Languages"
+  ],
+  "2021-s1-cs-q39": [
+    "Theory of Computation",
+    "Decidability"
+  ],
+  "2021-s1-cs-q41": [
+    "Algorithms",
+    "Graph Traversals"
+  ],
+  "2021-s1-cs-q42": [
+    "Digital Logic",
+    "Boolean Algebra"
+  ],
+  "2021-s1-cs-q43": [
+    "Engineering Mathematics",
+    "Relations"
+  ],
+  "2021-s1-cs-q40": [
+    "Algorithms",
+    "Dynamic Programming"
+  ],
+  "2021-s1-cs-q36": [
+    "Algorithms",
+    "Graph Theory"
+  ],
+  "2021-s1-cs-q45": [
+    "Computer Networks",
+    "IP Fragmentation"
+  ],
+  "2021-s1-cs-q44": [
+    "Computer Networks",
+    "Transport Layer"
+  ],
+  "2021-s1-cs-q48": [
+    "Programming and Data Structures",
+    "Arrays and Functions"
+  ],
+  "2021-s1-cs-q49": [
+    "Computer Networks",
+    "Flow Control"
+  ],
+  "2021-s1-cs-q34": [
+    "Engineering Mathematics",
+    "Group Theory"
+  ],
+  "2021-s1-cs-q51": [
+    "Theory of Computation",
+    "Pushdown Automata"
+  ],
+  "2021-s1-cs-q52": [
+    "Computer Organization and Architecture",
+    "Instruction Set Architecture"
+  ],
+  "2021-s1-cs-q46": [
+    "Operating System",
+    "Semaphores and Synchronization"
+  ],
+  "2021-s1-cs-q47": [
+    "Databases",
+    "Dynamic Hashing"
+  ],
+  "2021-s1-cs-q55": [
+    "Computer Organization and Architecture",
+    "Addressing Modes"
+  ],
+  "2021-s1-cs-q53": [
+    "Computer Organization and Architecture",
+    "Pipelining"
+  ],
+  "2021-s2-cs-q8": [
+    "General Aptitude",
+    "Ratio and Proportion"
+  ],
+  "2021-s2-cs-q3": [
+    "General Aptitude",
+    "Spatial Reasoning"
+  ],
+  "2021-s1-cs-q50": [
+    "Compiler Design",
+    "Directed Acyclic Graph"
+  ],
+  "2021-s1-cs-q54": [
+    "Computer Networks",
+    "Bayes Theorem"
+  ],
+  "2021-s2-cs-q5": [
+    "Digital Logic",
+    "Boolean Functions"
+  ],
+  "2021-s2-cs-q6": [
+    "Databases",
+    "Relational Model"
+  ],
+  "2021-s2-cs-q7": [
+    "General Aptitude",
+    "Spatial Reasoning"
+  ],
+  "2021-s2-cs-q9": [
+    "General Aptitude",
+    "Profit and Loss"
+  ],
+  "2021-s2-cs-q2": [
+    "Programming and Data Structures",
+    "Binary Heaps"
+  ],
+  "2021-s2-cs-q4": [
+    "Computer Organization and Architecture",
+    "Floating Point Representation"
+  ],
+  "2021-s2-cs-q1": [
+    "Algorithms",
+    "Minimum Spanning Tree"
+  ],
+  "2021-s2-cs-q13": [
+    "Compiler Design",
+    "Intermediate Representation"
+  ],
+  "2021-s2-cs-q10": [
+    "General Aptitude",
+    "Logical Reasoning"
+  ],
+  "2021-s2-cs-q14": [
+    "Operating System",
+    "CPU Scheduling"
+  ],
+  "2021-s2-cs-q15": [
+    "Theory of Computation",
+    "Propositional Logic"
+  ],
+  "2021-s2-cs-q12": [
+    "Theory of Computation",
+    "Context-Free Languages"
+  ],
+  "2021-s2-cs-q16": [
+    "Programming and Data Structures",
+    "Binary Trees"
+  ],
+  "2021-s2-cs-q19": [
+    "Computer Organization and Architecture",
+    "Set-Associative Cache"
+  ],
+  "2021-s2-cs-q18": [
+    "Digital Logic",
+    "Number Representation"
+  ],
+  "2021-s2-cs-q20": [
+    "Computer Organization and Architecture",
+    "DMA"
+  ],
+  "2021-s2-cs-q17": [
+    "Theory of Computation",
+    "Deterministic Finite Automaton"
+  ],
+  "2021-s2-cs-q21": [
+    "Databases",
+    "Indexing"
+  ],
+  "2021-s2-cs-q23": [
+    "Programming and Data Structures",
+    "Recursion"
+  ],
+  "2021-s2-cs-q22": [
+    "General Aptitude",
+    "Probability"
+  ],
+  "2021-s2-cs-q24": [
+    "Engineering Mathematics",
+    "Rank-Nullity Theorem"
+  ],
+  "2021-s2-cs-q26": [
+    "Algorithms",
+    "Huffman Coding"
+  ],
+  "2021-s2-cs-q27": [
+    "Computer Organization and Architecture",
+    "Cache Memory"
+  ],
+  "2021-s2-cs-q11": [
+    "Engineering Mathematics",
+    "Set Theory"
+  ],
+  "2021-s2-cs-q25": [
+    "Engineering Mathematics",
+    "Mean Value Theorems"
+  ],
+  "2021-s2-cs-q29": [
+    "General Aptitude",
+    "Probability"
+  ],
+  "2021-s2-cs-q28": [
+    "Digital Logic",
+    "Mealy Machine"
+  ],
+  "2021-s2-cs-q32": [
+    "Databases",
+    "Transaction Concurrency Control"
+  ],
+  "2021-s2-cs-q30": [
+    "Compiler Design",
+    "Common Subexpression Elimination"
+  ],
+  "2021-s2-cs-q33": [
+    "General Aptitude",
+    "Probability"
+  ],
+  "2021-s2-cs-q35": [
+    "Programming and Data Structures",
+    "Linked Lists"
+  ],
+  "2021-s2-cs-q37": [
+    "Engineering Mathematics",
+    "Vector Space"
+  ],
+  "2021-s2-cs-q36": [
+    "Theory of Computation",
+    "Regular Languages"
+  ],
+  "2021-s2-cs-q38": [
+    "Compiler Design",
+    "Liveness Analysis"
+  ],
+  "2021-s2-cs-q39": [
+    "Algorithms",
+    "Master Theorem"
+  ],
+  "2021-s2-cs-q34": [
+    "Computer Networks",
+    "Error Detection and Correction"
+  ],
+  "2021-s2-cs-q41": [
+    "Theory of Computation",
+    "Context-Free Languages"
+  ],
+  "2021-s2-cs-q43": [
+    "Operating System",
+    "Deadlocks"
+  ],
+  "2021-s2-cs-q31": [
+    "Databases",
+    "SQL"
+  ],
+  "2021-s2-cs-q45": [
+    "Computer Networks",
+    "Distance Vector Routing"
+  ],
+  "2021-s2-cs-q44": [
+    "Computer Organization and Architecture",
+    "Endianness"
+  ],
+  "2021-s2-cs-q42": [
+    "Operating System",
+    "Multi-threading and Synchronization"
+  ],
+  "2021-s2-cs-q47": [
+    "Theory of Computation",
+    "Regular Languages"
+  ],
+  "2021-s2-cs-q48": [
+    "Operating System",
+    "Virtual Memory"
+  ],
+  "2021-s2-cs-q50": [
+    "Engineering Mathematics",
+    "Set Theory"
+  ],
+  "2021-s2-cs-q40": [
+    "Databases",
+    "Functional Dependencies"
+  ],
+  "2021-s2-cs-q52": [
+    "Digital Logic",
+    "Boolean Algebra"
+  ],
+  "2021-s2-cs-q49": [
+    "Programming and Data Structures",
+    "Recursion"
+  ],
+  "2021-s2-cs-q53": [
+    "Algorithms",
+    "Dynamic Programming"
+  ],
+  "2021-s2-cs-q55": [
+    "Algorithms",
+    "Directed Acyclic Graphs"
+  ],
+  "2021-s2-cs-q46": [
+    "Algorithms",
+    "Directed Graphs"
+  ],
+  "2021-s2-cs-q54": [
+    "Computer Networks",
+    "Medium Access Control"
+  ],
+  "2021-s2-cs-q51": [
+    "Compiler Design",
+    "LR Parsing"
+  ]
+}

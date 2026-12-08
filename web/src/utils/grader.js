@@ -22,10 +22,11 @@ export function gradeMsq(selectedList, official) {
   if (!official) return null;
   const off = official.trim().toUpperCase();
   if (off === "MTA") return true;
-  const expected = parseMsqAnswer(off);
   const actual = [...new Set(selectedList.map((s) => s.toUpperCase()))].sort();
-  if (expected.length !== actual.length) return false;
-  return expected.every((v, i) => v === actual[i]);
+  const alts = off.split(/\s+OR\s+/i).map((a) => parseMsqAnswer(a));
+  return alts.some(
+    (expected) => expected.length === actual.length && expected.every((v, i) => v === actual[i])
+  );
 }
 
 export function gradeNat(inputStr, official) {

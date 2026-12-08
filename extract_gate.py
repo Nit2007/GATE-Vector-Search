@@ -91,7 +91,8 @@ def extract_pdf_text(pdf: Path, use_ocr: bool, total_qs: int) -> str:
 
     if not use_ocr:
         with pymupdf.open(pdf) as doc:
-            return "\n".join(page.get_text() for page in doc)
+            use_sort = pdf.name == "cs_2023.pdf"
+            return "\n".join(page.get_text(sort=use_sort) for page in doc)
 
     cache = pdf.parent / ".ocr_cache" / f"{pdf.stem}.txt"
     if cache.exists():

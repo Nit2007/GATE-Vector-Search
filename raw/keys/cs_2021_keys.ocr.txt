@@ -1,0 +1,477 @@
+GATE 2021 Answer Key for Computer Science and Information Technology (CS - 1)
+Graduate Aptitude Test in Engineering (GATE 2021)
+Subject/Paper: Computer Science and Information Technology (CS - 1)
+Section
+Answer
+Question Type
+Negative
+Q. No.
+Session
+Marks
+MCQ/MSQ/NAT
+Name
+Key/Range
+Marks
+MCQ
+GA
+1/3
+MCQ
+GA
+1/3
+MCQ
+1/3
+MCQ
+1/3
+MCQ
+GA
+1/3
+MCQ
+2/3
+GA
+MCQ
+2/3
+MCQ
+GA
+2/3
+MCQ
+CORD
+¥６
+2/3
+MCQ
+GA
+10
+2/3
+MCQ
+1/3
+MCQ
+1/3
+MCQ
+CS
+1/3
+CS
+MCQ
+1/3
+MCQ
+1/3
+MCQ
+1/3
+MCQ
+CS
+1/3
+MCQ
+1/3
+MCQ
+1/3
+10
+MCQ
+1/3
+MSQ
+11
+A; C
+CS
+===PAGE===
+GATE2021AnswerKeyfor Computer Scienceand Information Technology (CS-1)
+Question Type
+Answer
+Section
+Negative
+Q. No.
+Session
+Marks
+Name
+Key/Range
+MCQ/MSQ/NAT
+Marks
+12
+MSQ
+MSQ
+13
+CS
+MSQ
+A; C
+14
+15
+MSQ
+CS
+A; C
+16
+NAT
+11 to 11
+17
+3 to 3
+NAT
+NAT
+CS
+0.35 to 0.39
+18
+19
+65 to 65
+¥０
+20
+CS
+0.25 to 0.25
+NAT
+CS
+21
+86 to 86
+22
+NAT
+17 to 17
+819 to 820
+23
+NAT
+CS
+OR 205 to
+205
+24
+NAT
+-7.75 to -7.75
+25
+NAT
+CS
+12 to 12
+26
+MCQ
+2/3
+MCQ
+CS
+27
+2/3
+28
+MCQ
+2/3
+29
+MCQ
+2/3
+30
+MCQ
+CS
+2/3
+31
+MCQ
+2/3
+32
+MCQ
+CS
+2/3
+33
+MCQ
+2/3
+34
+MCQ
+CS
+2/3
+===PAGE===
+GATE2021AnswerKeyfor Computer Scienceand Information Technology (CS-1)
+Question Type
+Answer
+Section
+Negative
+Q. No.
+Session
+Marks
+MCQ/MSQ/NAT
+Name
+Key/Range
+Marks
+35
+MCQ
+2/3
+MCQ
+36
+2/3
+MCQ
+37
+2/3
+38
+MCQ
+CS
+2/3
+39
+MCQ
+2/3
+40
+MSQ
+A; C
+41
+MSQ
+42
+MSQ
+B; C; D
+MSQ
+43
+MSQ
+CS
+A; B; C
+44
+45
+MSQ
+A; C
+46
+MSQ
+A; B; D
+MSQ
+47
+¥０
+48
+CS
+1023 to 1023
+¥０
+49
+NAT
+cS
+50 to 52
+50
+NAT
+6to6
+51
+NAT
+50 to 50
+52
+NAT
+3 to 3
+17160 to
+NAT
+53
+17160
+54
+NAT
+0.04 to 0.04
+NAT
+55
+50 to 50
+===PAGE===
+GATE 2021 Answer Key for Computer Science and Information Technology (CS - 2)
+Graduate Aptitude Test in Engineering (GATE 2021)
+Subject/Paper: Computer Science and Information Technology (CS - 2)
+Question Type
+Section
+Answer
+Negative
+Q. No.
+Session
+Marks
+Name
+MCQ/MSQ/NAT
+Key/Range
+Marks
+MCQ
+1/3
+MCQ
+1/3
+MCQ
+1/3
+MCQ
+1/3
+MCQ
+GA
+1/3
+MCQ
+2/3
+MCQ
+2/3
+MCQ
+2/3
+MCQ
+2/3
+10
+MCQ
+GA
+2/3
+MCQ
+1/3
+MCQ
+1/3
+MCQ
+1/3
+MCQ
+1/3
+MCQ
+1/3
+MCQ
+1/3
+MCQ
+1/3
+MCQ
+1/3
+MCQ
+1/3
+MCQ
+CS
+10
+1/3
+MSQ
+11
+B; C
+===PAGE===
+GATE 2021 Answer Key for Computer Science and Information Technology (CS - 2)
+Question Type
+Section
+Answer
+Negative
+Q. No.
+Session
+Marks
+Name
+MCQ/MSQ/NAT
+Key/Range
+Marks
+MSQ
+B; C; D
+12
+MSQ
+13
+14
+MSQ
+A; C; D
+15
+MSQ
+B; D
+NAT
+16
+1 to 1
+¥０
+NAT
+17
+256 to 256
+18
+NAT
+3 to 3
+19
+NAT
+2 to 2
+¥０
+80000 to
+NAT
+20
+¥０
+80000
+NAT
+21
+CS
+698 to 698
+NAT
+22
+15.00 to 16.00
+23
+NAT
+15 to 15
+NAT
+4 to 4
+¥０
+25
+NAT
+19 to 19
+¥０
+MCQ
+26
+2/3
+27
+MCQ
+2/3
+MCQ
+2/3
+29
+MCQ
+CS
+2/3
+MCQ
+30
+2/3
+MCQ
+31
+2/3
+32
+MCQ
+2/3
+33
+MCQ
+2/3
+34
+MCQ
+2/3
+===PAGE===
+GATE 2021 Answer Key for Computer Science and Information Technology (CS - 2)
+Question Type
+Section
+Answer
+Negative
+Q. No.
+Session
+Marks
+Name
+MCQ/MSQ/NAT
+Key/Range
+Marks
+MCQ.
+35
+2/3
+36
+MCQ
+2/3
+MCQ
+37
+2/3
+38
+MCQ
+2/3
+39
+MCQ
+2/3
+40
+MSQ
+A; C; D
+41
+MSQ
+B; C; D
+42
+MSQ
+A; D
+43
+MSQ
+A; B; C
+¥０
+MSQ
+CS
+44
+A; D
+45
+MSQ
+B; C
+46
+MSQ
+A; B
+47
+MSQ
+A; B; C
+¥０
+48
+NAT
+4108 to 4108 
+¥０
+49
+NAT
+CS
+60 to 60
+¥０
+59049 to
+50
+cS
+59049
+51
+NAT
+8to8
+52
+NAT
+6to6
+53
+NAT
+CS
+1.87 to 1.88
+54
+NAT
+130 to 140
+¥０
+NAT
+55
+929 to 929

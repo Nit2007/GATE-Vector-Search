@@ -111,7 +111,12 @@ export default function App() {
       if (subjectFilter !== "ALL" && q.subject !== subjectFilter) return false;
       if (yearFilter !== "ALL" && String(q.year) !== String(yearFilter)) return false;
       if (typeFilter !== "ALL" && q.type !== typeFilter) return false;
-      if (qLower && !q.text.toLowerCase().includes(qLower) && !q.id.toLowerCase().includes(qLower)) {
+      if (
+        qLower &&
+        !(q.search_text || q.text).toLowerCase().includes(qLower) &&
+        !(q.topic || "").toLowerCase().includes(qLower) &&
+        !q.id.toLowerCase().includes(qLower)
+      ) {
         return false;
       }
       return true;
