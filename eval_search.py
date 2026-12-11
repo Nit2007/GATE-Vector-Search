@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""25-query GATE CSE search benchmark measuring Recall@5 (BM25 over search_text + hybrid over cleaned embed text)."""
+"""25-query Recall@5 benchmark comparing FTS5 BM25, Local BGE, Gemini Embeddings, and Hybrid RRF."""
 from __future__ import annotations
 
 import json
-import math
-import re
-from collections import Counter
 from pathlib import Path
+
+import search_fts
+import search_hybrid
 
 QUERIES = [
     ("banker's algorithm deadlock", ["banker", "deadlock", "safe", "resource"]),
@@ -37,105 +37,41 @@ QUERIES = [
 ]
 
 
-def tokenize(s: str) -> list[str]:
-    return re.findall(r"[a-z0-9_+]+", s.lower())
-
-
-def build_embed_text(q: dict) -> str:
-    opts = " ".join(f"{k}) {v}" for k, v in sorted(q.get("options", {}).items()) if v)
-    base = f"{q.get('topic', q.get('subject', ''))}. {q['text']}"
-    return f"{base} Options: {opts}" if opts else base
-
-
-def bm25_rank(docs: list[list[str]], query_toks: list[str], k1: float = 1.5, b: float = 0.75) -> list[int]:
-    N = len(docs)
-    avgdl = sum(len(d) for d in docs) / max(1, N)
-    df = Counter()
-    for d in docs:
-        for t in set(d):
-            df[t] += 1
-    scores = []
-    for i, d in enumerate(docs):
-        tf = Counter(d)
-        dl = len(d)
-        s = 0.0
-        for qt in query_toks:
-            if qt not in tf:
-                continue
-            idf = math.log((N - df[qt] + 0.5) / (df[qt] + 0.5) + 1.0)
-            freq = tf[qt]
-            s += idf * (freq * (k1 + 1)) / (freq + k1 * (1 - b + b * dl / avgdl))
-        scores.append((s, i))
-    scores.sort(reverse=True)
-    return [i for _, i in scores]
-
-
-def tfidf_cosine_rank(docs: list[list[str]], query_toks: list[str]) -> list[int]:
-    N = len(docs)
-    df = Counter()
-    for d in docs:
-        for t in set(d):
-            df[t] += 1
-    q_tf = Counter(query_toks)
-    q_vec = {t: (1 + math.log(c)) * math.log(N / max(1, df[t])) for t, c in q_tf.items() if df[t]}
-    q_norm = math.sqrt(sum(v * v for v in q_vec.values())) or 1.0
-    scores = []
-    for i, d in enumerate(docs):
-        tf = Counter(d)
-        dot, d_norm_sq = 0.0, 0.0
-        for t, c in tf.items():
-            w = (1 + math.log(c)) * math.log(N / max(1, df[t]))
-            d_norm_sq += w * w
-            if t in q_vec:
-                dot += w * q_vec[t]
-        scores.append((dot / (q_norm * (math.sqrt(d_norm_sq) or 1.0)), i))
-    scores.sort(reverse=True)
-    return [i for _, i in scores]
-
-
-def rrf_fuse(rank_a: list[int], rank_b: list[int], k: int = 60) -> list[int]:
-    pos_a = {idx: r for r, idx in enumerate(rank_a)}
-    pos_b = {idx: r for r, idx in enumerate(rank_b)}
-    fused = [(1.0 / (k + pos_a[i]) + 1.0 / (k + pos_b[i]), i) for i in range(len(rank_a))]
-    fused.sort(reverse=True)
-    return [i for _, i in fused]
-
-
 def is_relevant(q: dict, must_terms: list[str]) -> bool:
-    blob = (q.get("topic", "") + " " + q.get("search_text", q["text"])).lower()
+    blob = f"{q.get('topic', '')} {q.get('question_text', '')} {q.get('embed_text', '')}".lower()
     return sum(1 for t in must_terms if t in blob) >= min(2, len(must_terms))
 
 
-def eval_recall_at_5(rows: list[dict], mode: str) -> float:
-    search_docs = [tokenize(q.get("search_text", q["text"])) for q in rows]
-    embed_docs = [tokenize(build_embed_text(q)) for q in rows]
-    raw_docs = [tokenize(q["text"]) for q in rows]
-
+def eval_mode(rows_by_uid: dict[str, dict], mode: str, backend: str = "local") -> float:
     hits = 0
     for query, must_terms in QUERIES:
-        qtoks = tokenize(query)
-        rel_indices = {i for i, q in enumerate(rows) if is_relevant(q, must_terms)}
-        if not rel_indices:
+        rel_uids = {uid for uid, q in rows_by_uid.items() if is_relevant(q, must_terms)}
+        if not rel_uids:
             continue
-        if mode == "raw_bm25":
-            top5 = bm25_rank(raw_docs, qtoks)[:5]
-        elif mode == "search_text_bm25":
-            top5 = bm25_rank(search_docs, qtoks)[:5]
+        if mode == "bm25":
+            res = search_fts.search(query, limit=5)
+        elif mode == "vector":
+            res = search_hybrid.vector_search(query, backend=backend, limit=5)
         else:
-            r1 = bm25_rank(search_docs, qtoks)
-            r2 = tfidf_cosine_rank(embed_docs, qtoks)
-            top5 = rrf_fuse(r1, r2)[:5]
-        if any(i in rel_indices for i in top5):
+            res = search_hybrid.hybrid_search(query, backend=backend, limit=5)
+        if any(h["uid"] in rel_uids for h in res):
             hits += 1
     return hits / len(QUERIES)
 
 
 def main() -> None:
-    rows = json.loads(Path("gate_cse.json").read_text(encoding="utf-8"))
+    rows = [json.loads(l) for l in Path("clean_questions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows_by_uid = {r["uid"]: r for r in rows}
     print(f"Dataset: {len(rows)} questions | Benchmark: {len(QUERIES)} queries")
-    for mode in ("raw_bm25", "search_text_bm25", "hybrid_rrf"):
-        r5 = eval_recall_at_5(rows, mode)
-        print(f"  {mode:<18} Recall@5 = {r5:.2%} ({int(round(r5 * len(QUERIES)))}/{len(QUERIES)})")
+    for label, mode, backend in [
+        ("fts5_bm25", "bm25", "local"),
+        ("chroma_local", "vector", "local"),
+        ("chroma_gemini", "vector", "gemini"),
+        ("hybrid_local", "hybrid", "local"),
+        ("hybrid_gemini", "hybrid", "gemini"),
+    ]:
+        r5 = eval_mode(rows_by_uid, mode, backend)
+        print(f"  {label:<16} Recall@5 = {r5:.2%} ({int(round(r5 * len(QUERIES)))}/{len(QUERIES)})")
 
 
 if __name__ == "__main__":

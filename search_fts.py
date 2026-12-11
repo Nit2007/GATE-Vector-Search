@@ -8,6 +8,8 @@ import re
 import sqlite3
 from pathlib import Path
 
+from normalize_query import normalize_for_fts
+
 DB_PATH = Path("gate_search.db")
 JSONL_PATH = Path("clean_questions.jsonl")
 
@@ -90,7 +92,7 @@ def build_index(jsonl_path: Path = JSONL_PATH, db_path: Path = DB_PATH) -> int:
 
 
 def _fts_query(query: str, operator: str = "AND") -> str:
-    tokens = re.findall(r"[A-Za-z0-9_+]+", query)
+    tokens = re.findall(r"[a-z0-9_]+", normalize_for_fts(query))
     if not tokens:
         return ""
     return f" {operator} ".join(f'"{t}"' for t in tokens)
